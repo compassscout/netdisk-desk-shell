@@ -1,0 +1,65 @@
+{
+  "name": "netdisk-desk-shell",
+  "version": "1.2.0",
+  "description": "网盘聚合台：一个壳装下常用网盘，独立登录态，外加容量看板、登录提醒与文件台账",
+  "main": "main.js",
+  "author": "compassscout",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "dist": "electron-builder --win",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.compassscout.netdiskdesk",
+    "productName": "网盘桌面工作台",
+    "copyright": "Copyright © 2026 compassscout",
+    "asar": true,
+    "asarUnpack": [
+      "assets/**"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "sites.json",
+      "使用说明.md",
+      "renderer/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "网盘桌面工作台",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "NetdiskDesk-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "NetdiskDesk-Portable-${version}.${ext}"
+    }
+  }
+}

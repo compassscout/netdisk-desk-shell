@@ -1,0 +1,218 @@
+[
+  {
+    "id": "baidu",
+    "name": "百度网盘",
+    "url": "https://pan.baidu.com/",
+    "category": "国内",
+    "color": "#2b7fff",
+    "note": "百度，空间大",
+    "authHint": "手机号 / 扫码 / 微信"
+  },
+  {
+    "id": "aliyun",
+    "name": "阿里云盘",
+    "url": "https://www.alipan.com/",
+    "category": "国内",
+    "color": "#4a90e2",
+    "note": "阿里，不限速",
+    "authHint": "手机号 / 淘宝账号"
+  },
+  {
+    "id": "quark",
+    "name": "夸克网盘",
+    "url": "https://pan.quark.cn/",
+    "category": "国内",
+    "color": "#6b4eff",
+    "note": "夸克，不限速",
+    "authHint": "手机号 / 淘宝账号"
+  },
+  {
+    "id": "tianyi",
+    "name": "天翼云盘",
+    "url": "https://cloud.189.cn/",
+    "category": "国内",
+    "color": "#0086d1",
+    "note": "中国电信",
+    "authHint": "手机号（电信）"
+  },
+  {
+    "id": "mobile",
+    "name": "中国移动云盘",
+    "url": "https://yun.139.com/",
+    "category": "国内",
+    "color": "#e60012",
+    "note": "中国移动",
+    "authHint": "手机号（移动）"
+  },
+  {
+    "id": "115",
+    "name": "115 网盘",
+    "url": "https://115.com/",
+    "category": "国内",
+    "color": "#ff6a00",
+    "note": "老牌网盘",
+    "authHint": "手机号 / 邮箱"
+  },
+  {
+    "id": "xunlei",
+    "name": "迅雷云盘",
+    "url": "https://pan.xunlei.com/",
+    "category": "国内",
+    "color": "#00a1e9",
+    "note": "迅雷",
+    "authHint": "手机号 / 微信"
+  },
+  {
+    "id": "weiyun",
+    "name": "腾讯微云",
+    "url": "https://www.weiyun.com/",
+    "category": "国内",
+    "color": "#12b7f5",
+    "note": "腾讯",
+    "authHint": "QQ / 微信"
+  },
+  {
+    "id": "123pan",
+    "name": "123 云盘",
+    "url": "https://www.123pan.com/",
+    "category": "国内",
+    "color": "#ff7a00",
+    "note": "不限速",
+    "authHint": "手机号 / 微信"
+  },
+  {
+    "id": "jianguo",
+    "name": "坚果云",
+    "url": "https://www.jianguoyun.com/",
+    "category": "国内",
+    "color": "#2ea44f",
+    "note": "同步盘 / WebDAV",
+    "authHint": "邮箱 / 手机号"
+  },
+  {
+    "id": "lanzou",
+    "name": "蓝奏云",
+    "url": "https://www.lanzou.com/",
+    "category": "国内",
+    "color": "#4caf50",
+    "note": "小文件分享",
+    "authHint": "多数分享免登录"
+  },
+  {
+    "id": "wenshushu",
+    "name": "文叔叔",
+    "url": "https://www.wenshushu.cn/",
+    "category": "国内",
+    "color": "#00b4d8",
+    "note": "大文件传输",
+    "authHint": "手机号"
+  },
+  {
+    "id": "pikpak",
+    "name": "PikPak",
+    "url": "https://mypikpak.com/",
+    "category": "国内",
+    "color": "#ff5b93",
+    "note": "在线预览强",
+    "authHint": "邮箱 / 手机号"
+  },
+  {
+    "id": "quark-tv",
+    "name": "夸克 TV 版",
+    "url": "",
+    "category": "国内",
+    "color": "#6b4eff",
+    "note": "本地未配置，待补充地址",
+    "authHint": "手机号 / 扫码"
+  },
+  {
+    "id": "gdrive",
+    "name": "Google Drive",
+    "url": "https://drive.google.com/",
+    "category": "国际",
+    "color": "#1e8e3e",
+    "note": "需 Google 账号，网络可达",
+    "authHint": "Google 账号"
+  },
+  {
+    "id": "onedrive",
+    "name": "OneDrive",
+    "url": "https://onedrive.live.com/",
+    "category": "国际",
+    "color": "#0364b8",
+    "note": "微软账号",
+    "authHint": "微软账号"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "url": "https://www.dropbox.com/",
+    "category": "国际",
+    "color": "#0061ff",
+    "note": "需网络可达",
+    "authHint": "邮箱 / Google"
+  },
+  {
+    "id": "icloud",
+    "name": "iCloud Drive",
+    "url": "https://www.icloud.com/iclouddrive/",
+    "category": "国际",
+    "color": "#3693f0",
+    "note": "需 Apple 账号",
+    "authHint": "Apple ID（双重验证）"
+  },
+  {
+    "id": "mega",
+    "name": "MEGA",
+    "url": "https://mega.nz/",
+    "category": "国际",
+    "color": "#d92626",
+    "note": "端到端加密",
+    "authHint": "邮箱"
+  },
+  {
+    "id": "pcloud",
+    "name": "pCloud",
+    "url": "https://www.pcloud.com/",
+    "category": "国际",
+    "color": "#1f9fd8",
+    "note": "瑞士，加密",
+    "authHint": "邮箱"
+  },
+  {
+    "id": "box",
+    "name": "Box",
+    "url": "https://app.box.com/",
+    "category": "国际",
+    "color": "#0061d5",
+    "note": "企业协作",
+    "authHint": "邮箱 / SSO"
+  },
+  {
+    "id": "sync",
+    "name": "Sync.com",
+    "url": "https://www.sync.com/",
+    "category": "国际",
+    "color": "#f47920",
+    "note": "端到端加密",
+    "authHint": "邮箱"
+  },
+  {
+    "id": "tresorit",
+    "name": "Tresorit",
+    "url": "https://www.tresorit.com/",
+    "category": "国际",
+    "color": "#00b3b8",
+    "note": "企业级加密",
+    "authHint": "邮箱"
+  },
+  {
+    "id": "mediafire",
+    "name": "MediaFire",
+    "url": "https://www.mediafire.com/",
+    "category": "国际",
+    "color": "#f0a500",
+    "note": "免费空间",
+    "authHint": "邮箱"
+  }
+]

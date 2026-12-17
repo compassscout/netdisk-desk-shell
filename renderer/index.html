@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+<title>网盘桌面壳</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="titlebar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+      </svg>
+    </span>
+    <span class="brand-text">网盘桌面壳</span>
+    <span class="brand-sub">常用网盘聚合</span>
+  </div>
+  <div class="drag-region"></div>
+  <div class="win-controls">
+    <button id="winMin" title="最小化" aria-label="最小化">
+      <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <button id="winMax" title="最大化" aria-label="最大化">
+      <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2" rx="1"/></svg>
+    </button>
+    <button id="winClose" class="danger" title="关闭" aria-label="关闭">
+      <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-search">
+      <svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+      </svg>
+      <input id="search" type="text" placeholder="搜索网盘" spellcheck="false" autocomplete="off" />
+      <kbd>Ctrl K</kbd>
+    </div>
+
+    <button class="dash-entry" id="btnDashboard" title="总览台 (Alt + H)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+        <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+      </svg>
+      <span>总览台</span>
+      <span class="dash-badge" id="dashBadge" hidden></span>
+      <kbd>Alt H</kbd>
+    </button>
+
+    <div class="segmented" id="filterBar">
+      <button data-filter="全部" class="active">全部</button>
+      <button data-filter="国内">国内</button>
+      <button data-filter="国际">国际</button>
+    </div>
+
+    <nav class="site-list" id="siteList"></nav>
+
+    <div class="side-foot">
+      <button id="btnSettings" class="ghost">
+        <span class="gear-dot" id="gearDot" hidden></span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.1 4.13l.06.06a1.7 1.7 0 0 0 1.87.34H9.1a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.03Z"/>
+        </svg>
+        <span>设置</span>
+      </button>
+      <button id="btnAdd" class="ghost accent">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>添加</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="nav-group">
+        <button id="navBack" class="icon-btn" title="后退 (Alt + ←)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="navFwd" class="icon-btn" title="前进 (Alt + →)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button id="navReload" class="icon-btn" title="刷新 (F5)">
+          <svg class="ico-reload" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>
+          <span class="spinner"></span>
+        </button>
+      </div>
+
+      <div class="current">
+        <span class="avatar" id="curAvatar" style="--c:#5b8cff">盘</span>
+        <div class="cur-meta">
+          <div class="cur-line">
+            <span class="cur-name" id="curName">未选择站点</span>
+            <span class="cur-zoom" id="curZoom"></span>
+          </div>
+          <div class="cur-url" id="curUrl"></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnExternal" class="icon-btn" title="用系统浏览器打开">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v4.5A2.5 2.5 0 0 1 16.5 21h-11A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5H10"/></svg>
+        </button>
+        <button id="btnDevtools" class="icon-btn" title="开发者工具 (F12)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>
+        </button>
+        <button id="btnSiteMenu" class="icon-btn" title="站点设置">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <section class="welcome" id="welcome">
+        <h1>一个壳，装下常用的网盘</h1>
+        <p class="welcome-sub">每个网盘独立登录态，互不串号；数据全部留在 <code>data</code> 目录，不写 C 盘。</p>
+        <div class="welcome-recent" id="welcomeRecent" hidden>
+          <div class="recent-title">最近使用</div>
+          <div class="recent-grid" id="recentGrid"></div>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+        <p class="welcome-tip">左侧切换，<kbd>Ctrl Tab</kbd> 依次轮换，<kbd>Ctrl K</kbd> 搜站点。</p>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dash-head">
+          <div class="dash-head-text">
+            <h2>总览台</h2>
+            <p class="dash-sub">容量、会员到期、文件台账 —— 网盘再多也不用靠脑子记</p>
+          </div>
+          <div class="dash-head-actions">
+            <div class="dash-search">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+              </svg>
+              <input id="dashSearch" type="text" placeholder="搜台账：片名 / 路径 / 标签 / 网盘" spellcheck="false" autocomplete="off" />
+            </div>
+            <button class="btn small" id="btnDashClose">返回网盘</button>
+          </div>
+        </div>
+
+        <div class="dash-body" id="dashBody">
+          <div class="dash-stats" id="dashStats"></div>
+
+          <div class="dash-section">
+            <div class="sec-head">
+              <h3>容量看板</h3>
+              <span class="hint" id="chartHint">按登记的容量统计；数字不对就去改登记</span>
+            </div>
+            <div class="chart-row">
+              <div class="chart-card" id="chartDonut"></div>
+              <div class="chart-card" id="chartExpiry"></div>
+            </div>
+            <div class="chart-card" id="chartStack"></div>
+          </div>
+
+          <div class="dash-section">
+            <div class="sec-head">
+              <h3>网盘与容量</h3>
+              <span class="hint" id="capHint">点「登记」填容量、会员到期、账号，之后这里就是总账</span>
+              <button class="btn small sec-btn" id="btnAuthCheck">检查登录状态</button>
+            </div>
+            <div class="disk-grid" id="diskGrid"></div>
+          </div>
+
+          <div class="dash-section" id="secLedger">
+            <div class="sec-head">
+              <h3>文件台账</h3>
+              <span class="hint">记下「素材在哪个网盘哪个路径」，点条目直接跳过去并复制路径</span>
+            </div>
+            <div class="ledger-tools">
+              <select id="ledgerSiteFilter" class="select"></select>
+              <button class="btn small" id="btnLedgerAdd">添加条目</button>
+              <button class="btn small" id="btnLedgerImport">批量导入</button>
+              <span class="ledger-count" id="ledgerCount"></span>
+            </div>
+            <div class="ledger-list" id="ledgerList"></div>
+          </div>
+
+          <details class="advice">
+            <summary>量大稳定怎么选（选型笔记）</summary>
+            <div class="advice-body">
+              <p><b>经常取用、要剪辑素材</b>：运营商云盘（天翼 / 移动云盘）、115。容量给得足，长期存续久，但上传和套餐各有上限。</p>
+              <p><b>海量冷归档、很少下载</b>：对象存储归档层（阿里 OSS / 腾讯 COS 低频或归档）。稳定性最好、容量理论上无上限，缺点是按量计费、需要 rclone 这类工具挂载，不适合随时拉片。</p>
+              <p><b>既要稳又要自主</b>：本地硬盘 + NAS 做主力，云盘只当异地副本。CMR 机械盘每 TB 成本最低，注意 321（三份、两种介质、一份异地）。</p>
+              <p><b>谨慎的</b>：小厂低价大容量盘（关停、风控、审核风险由自己承担），重要素材不要只放一家。</p>
+              <p class="advice-tip">这份笔记只作参考，实际条款、价格以各网盘官方为准。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="blank-bar" id="blankBar" hidden>
+        <span>页面看起来是空白的，可能是站点脚本出错或临时故障。</span>
+        <button id="btnBlankReload">强制刷新</button>
+        <button id="btnBlankExternal">用系统浏览器打开</button>
+      </div>
+
+      <section class="error-panel" id="errorPanel" hidden>
+        <div class="err-ico">!</div>
+        <h2 id="errTitle">页面打不开</h2>
+        <p id="errDesc" class="err-desc"></p>
+        <div class="err-actions">
+          <button id="btnRetry" class="btn primary">重试</button>
+          <button id="btnErrExternal" class="btn">用系统浏览器打开</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">设置</h2>
+      <p class="drawer-sub">所有改动即时保存</p>
+    </div>
+    <button id="drawerClose" class="icon-btn" title="关闭">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <section id="secCurrent">
+      <h3>当前站点</h3>
+      <div class="cur-card" id="curCard"></div>
+      <div class="row-btns">
+        <button class="btn small" id="btnClearSite">清空本站登录状态</button>
+        <button class="btn small" id="btnResetZoom">缩放恢复 100%</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>添加自定义站点</h3>
+      <div class="form">
+        <input id="addName" type="text" placeholder="名称，例如 我的网盘" maxlength="24" spellcheck="false" />
+        <input id="addUrl" type="text" placeholder="https://pan.example.com" spellcheck="false" />
+        <button id="btnAddSubmit" class="btn primary">添加</button>
+        <p class="form-hint" id="addHint"></p>
+      </div>
+    </section>
+
+    <section>
+      <h3>站点管理 <span class="hint">勾选显示 / 箭头排序</span></h3>
+      <div class="manage-list" id="manageList"></div>
+    </section>
+
+    <section>
+      <h3>通用</h3>
+      <div class="pref-row">
+        <span>外观主题</span>
+        <div class="seg-mini" id="themeSwitch">
+          <button data-theme="dark" class="active">深色</button>
+          <button data-theme="light">浅色</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <span>自动释放后台站点</span>
+        <button class="switch on" id="autoFreeSwitch" title="超过上限时自动释放最久未用的站点"></button>
+      </div>
+      <div class="pref-row">
+        <span>后台站点省电</span>
+        <button class="switch on" id="throttleSwitch" title="开启后后台站点会降低刷新频率，当前站点不受影响"></button>
+      </div>
+      <div class="pref-row">
+        <span>最多保留站点数</span>
+        <input id="maxViews" type="number" min="2" max="20" value="7" />
+      </div>
+      <div class="row-btns">
+        <button class="btn small" id="btnFreeMem">释放后台站点内存</button>
+        <button class="btn small" id="btnOpenData">打开数据目录</button>
+        <button class="btn small" id="btnOpenSrc">打开源码目录</button>
+        <button class="btn small" id="btnExport">导出配置</button>
+        <button class="btn small" id="btnImport">导入配置</button>
+      </div>
+      <p class="meta" id="metaInfo"></p>
+    </section>
+
+    <section>
+      <h3>总览与台账</h3>
+      <p class="hint-line">容量、会员到期、登录信息、文件索引都存在 <code>data/ledger.json</code>，跟着目录一起走，换电脑拷走即可。</p>
+      <div class="row-btns">
+        <button class="btn small" id="btnOpenDash">打开总览台</button>
+        <button class="btn small" id="btnAuthCheck2">检查登录状态</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>来源与更新</h3>
+      <div class="repo-card">
+        <span class="repo-avatar">CS</span>
+        <div class="repo-text">
+          <b id="repoOwner">@compassscout</b>
+          <span id="repoName">compassscout/netdisk-desk-shell</span>
+        </div>
+        <button class="btn small" id="btnOpenOwner">账号主页</button>
+      </div>
+      <div class="row-btns">
+        <button class="btn small" id="btnOpenRepo">打开仓库</button>
+        <button class="btn small" id="btnOpenReleases">发布 / 下载页</button>
+        <button class="btn small primary" id="btnCheckUpdate">检查更新</button>
+      </div>
+      <p class="meta" id="updateInfo">版本载入中…</p>
+    </section>
+
+    <section>
+      <h3>快捷键</h3>
+      <ul class="keys">
+        <li><kbd>Alt H</kbd> 总览台（容量 / 台账）</li>
+        <li><kbd>Ctrl K</kbd> 搜索站点</li>
+        <li><kbd>Ctrl Tab</kbd> 下一个站点</li>
+        <li><kbd>Ctrl 1-9</kbd> 直达第 N 个</li>
+        <li><kbd>Ctrl B</kbd> 收起侧栏</li>
+        <li><kbd>F5</kbd> 刷新 / <kbd>Ctrl F5</kbd> 强制刷新</li>
+        <li><kbd>Ctrl 加 / 减 / 0</kbd> 页面缩放</li>
+      </ul>
+    </section>
+  </div>
+</aside>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">编辑</h3>
+      <button id="modalClose" class="icon-btn" title="关闭">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <span class="modal-hint" id="modalHint"></span>
+      <button class="btn small" id="modalCancel">取消</button>
+      <button class="btn primary small" id="modalOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
